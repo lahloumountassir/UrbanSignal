@@ -1,0 +1,16 @@
+/vendor/
+/.env
+/database/*.sqlite
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/logs/*.log
+/bootstrap/cache/*.php
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/cache/data/*
+
+.env
+/vendor/
+/storage/maj-*/
+/database/*.sqlite*
+/UrbanSignal/

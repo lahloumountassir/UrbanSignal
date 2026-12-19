@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Créer un compte')
+@section('content')
+<section class="panel auth"><span class="eyebrow">ESPACE PERSONNEL</span><h1>Créer un compte</h1><p class="muted">Accédez à votre espace UrbanSignal.</p><form method="post" action="{{ route('register.submit') }}">@csrf <label for="name">Nom complet</label><input id="name" name="name" value="{{ old('name') }}" maxlength="100" required><label for="email">Adresse e-mail</label><input id="email" type="email" name="email" value="{{ old('email') }}" required><label for="password">Mot de passe (8 caractères minimum)</label><input id="password" type="password" name="password" autocomplete="new-password" minlength="8" required><label for="password_confirmation">Confirmer le mot de passe</label><input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" required><button class="btn full">Créer un compte</button></form><p class="muted">Déjà inscrit ? <a href="{{ route('login') }}">Connexion</a></p></section>
+@endsection

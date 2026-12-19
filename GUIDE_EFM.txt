@@ -1,0 +1,46 @@
+UrbanSignal | Démonstration en trois minutes
+
+1. Extraire le dossier dans C:\EFM. Avec PHP 8.2 ou supérieur dans le PATH ou
+   C:\xampp\php, double-cliquer sur DEMARRER.bat. Garder la fenêtre ouverte.
+   Ouvrir http://127.0.0.1:8000 ou l'adresse affichée par le serveur.
+   Aucun besoin de démarrer MySQL ou Apache. Ctrl+C arrête le serveur.
+
+2. Ouvrir une fenêtre normale pour le citoyen et une fenêtre privée pour
+   l'administrateur. Les deux sessions restent indépendantes.
+   citoyen@urban.test    CitoyenDemo2026!
+   admin@urban.test      AdminDemo2026!
+
+3. Citoyen → Signaler
+   Titre proposé • Lampadaire en panne
+   Description • Le lampadaire devant mon école ne fonctionne plus depuis trois jours.
+   Adresse fictive • Rue des Écoles, Salé
+   Cliquer sur Analyser ma description. Montrer Éclairage public et Normale.
+   Ajouter « Un câble électrique présente un danger. » et relancer l'analyse.
+   La priorité passe à Haute. Vérifier les champs et envoyer.
+
+4. Administration → ouvrir le dossier et choisir En cours.
+   Ajouter « Une équipe vérifie le lampadaire. » puis enregistrer.
+   Passer à Résolu avec la note « Ampoule remplacée. »
+   Actualiser la page du citoyen pour afficher l'historique.
+
+Explication orale
+« J'ai utilisé Laravel avec l'architecture MVC. Le modèle Incident gère les
+données. Le contrôleur vérifie les informations et enregistre le signalement.
+La vue Blade affiche le formulaire et l'historique. Quand je clique sur Analyser,
+JavaScript envoie la description à Laravel sans recharger la page. Mon modèle
+de Bayes naïf compare les mots à ceux de 40 exemples classés. Des règles
+proposent ensuite une priorité. Le citoyen garde la décision finale. »
+
+Code à présenter
+routes/web.php • chemins et rôles
+app/Models/Incident.php • modèle et relations
+app/Http/Controllers/IncidentController.php • dépôt et suivi
+resources/views/incidents/create.blade.php • formulaire
+app/Services/CategoryClassifier.php • apprentissage et classification
+app/Services/IncidentAssistant.php • priorité et conseils
+public/js/app.js • requête interactive
+
+Limites
+Les exemples sont fictifs. Le modèle peut se tromper, notamment en présence
+de négations et de termes inconnus. Ce prototype local ne transmet rien à
+une commune. Les comptes de démonstration sont réservés à un usage local.

@@ -1,0 +1,15 @@
+UrbanSignal EFM pour Windows • Mise à jour du projet déjà installé
+1. Arrêtez le serveur avec Ctrl+C. Extrayez tout le ZIP dans un dossier séparé.
+2. Dans l’Explorateur, ouvrez votre ancien dossier UrbanSignal (avec artisan et DEMARRER.bat).
+   Cliquez dans la barre d’adresse et copiez le chemin avec Ctrl+C.
+3. Lancez INSTALLER.bat dans le dossier extrait, collez le chemin, puis appuyez sur Entrée.
+4. Après le message de réussite, lancez DEMARRER.bat dans votre ancien dossier et faites Ctrl+F5.
+La mise à jour remplace les fichiers du projet listés dans liste.php. Elle sauvegarde les anciennes
+versions et la base SQLite par défaut dans storage/maj-... sous le dossier du projet.
+Aucune modification de .env ou des photos. Si vous avez personnalisé ces fichiers de code,
+comparez-les à la sauvegarde. Le script ne sauvegarde pas une base externe MySQL.
+Le citoyen peut modifier ou supprimer ses propres dossiers « Nouveau ». L’administrateur
+peut supprimer un dossier à tout statut, et modifier ses propres dossiers « Nouveau ».
+Le bouton rouge ouvre une confirmation. La suppression définitive retire le dossier, sa photo
+et son historique de l’application. Une sauvegarde antérieure peut conserver des données.
+Ne relancez pas manuellement le seeder si vous avez supprimé des exemples.
